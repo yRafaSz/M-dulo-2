@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form id="login-form"> <!-- Cria o formulário para armazenar os dados inseridos-->
+            <div class="input-group"> 
+                <label for="username">Usuário:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" required> <!-- Cria um campo para inserir a senha e esconde os dados digitados -->
+            </div>
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script> <!-- Tudo isso funcionará na maioria do .js, ele que vai controlar o projeto inteiro-->
+</body>
+</html>
