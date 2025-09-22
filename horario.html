@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            transition: background-color 1.4s;
+            font-family: Arial, sans-serif;
+            color: #020202;
+            text-align: center;
+            padding-top: 70px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        @media (max-width: 1000px) {
+            body { font-size: 35px; padding-top: 50px;}
+            button {
+                font-size: 20px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 id="titulo">Bem-vindo(a)!</h1>
+    <p id="descricao">Clique no botão para saber em qual horário do dia você está e para visualizar personalização do site!</p>
+    <button onclick="trocar()">🕭 <strong>Descrobir</strong> 🕭</button>
+
+    <p id="hora"></p>
+    <p id="data"></p>
+
+<script>
+    function trocar() {
+        // Seu código original que muda a cor e a mensagem
+        const horaAtual = new Date().getHours(); // Mudei o nome da variável para não dar conflito
+        let cor;
+        let mensagem;
+        let descricao;
+
+        if (horaAtual >= 0 && horaAtual < 12) {
+            cor = 'yellow';
+            mensagem = '🌞 Bom dia!';
+            descricao = 'Você está no horário da manhã.';
+        } else if (horaAtual >= 12 && horaAtual < 18) {
+            cor = 'orange';
+            mensagem = '⛅ Boa tarde!';
+            descricao = 'Você está no horário da tarde.';
+        } else {
+            cor = 'blue';
+            mensagem = '🌙 Boa noite!';
+            descricao = 'Você está no horário da noite.';
+        }
+
+        document.body.style.backgroundColor = cor;
+        document.getElementById('titulo').innerText = mensagem;
+        document.getElementById('descricao').innerText = descricao;
+
+        // --- AQUI ENTRA O SEU CÓDIGO JAVASCRIPT, CORRIGIDO ---
+        
+        // 1. Corrigido: "new date()" para "new Date()", etc.
+        const agora = new Date();
+        const hora = agora.getHours();
+        const minutos = agora.getMinutes().toString().padStart(2, '0');
+        const horarioFormatado = `${hora}:${minutos}`;
+
+        const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        // Mudei de 'const' para 'let' para que o valor possa ser alterado na linha seguinte
+        let dataFormatada = agora.toLocaleDateString('pt-BR', opcoes);
+
+        // =====> LINHA ADICIONADA PARA CAPITALIZAR A PRIMEIRA LETRA <=====
+        dataFormatada = dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1);
+
+        // 2. A PARTE QUE FALTAVA: Comandos para MOSTRAR na tela
+        document.getElementById('hora').innerText = `⏰ Horário: ${horarioFormatado}`;
+        document.getElementById('data').innerText = `📅 ${dataFormatada}`;
+    }
+</script>
+</body>
+</html>

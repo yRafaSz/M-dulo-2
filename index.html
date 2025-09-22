@@ -1,16 +1,135 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Testes 123</title>
+    <title>Saudação do Dia</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: background-image 0.5s;
+    }
+
+    #container {
+        /* AQUI ESTÁ A MUDANÇA */
+        background-color: rgb(236, 212, 212); /* Fundo branco 100% sólido */
+        
+        color: black; /* Cor do texto */
+        padding: 30px;
+        max-width: 450px;
+        width: 90%;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Regras para telas menores (celulares) */
+    @media (max-width: 480px) {
+        h1 { font-size: 22px; }
+        p { font-size: 14px; }
+        #container {
+            width: 85%;
+            padding: 20px;
+        }
+    }
+    </style>
 </head>
 <body>
-    <div class="container">
-    <h1>Olá!</h1>
-    <p id="mensagem">Bem-vindo(a)! <br>Clique no botão abaixo para saber as novidades!</p>
-    <button onclick="mudarMensagem()">Clique aqui</button>
+    <div id="container">
+        <h1 id="titulo">Carregando...</h1>
+        <p id="descricao"></p>
+        <p id="dia-util"></p>
+        <p id="frase"></p>
+        <p id="hora"></p>
+        <p id="data"></p>
     </div>
+
+    <script>
+        let frases = [];
+
+        function mostrarSaudacao() {
+            const agora = new Date();
+            const horaAtual = agora.getHours();
+            const diaSemana = agora.getDay(); // 0 = domingo, 6 = sábado - Armazena o dia da semana
+            let cor, mensagem, descricao;
+
+            if (horaAtual >= 0 && horaAtual < 12) {
+                cor = 'yellow';
+                mensagem = '🌞 Bom dia!';
+                descricao = 'Você está no horário da manhã.';
+                frases = [
+                    "O dia está apenas começando, aproveite cada momento!",
+                    "Acorde com determinação, vá dormir com satisfação.",
+                    "Cada manhã é uma nova oportunidade para ser melhor."
+                ];
+            } else if (horaAtual >= 12 && horaAtual < 18) {
+                cor = 'orange';
+                mensagem = '⛅ Boa tarde!';
+                descricao = 'Você está no horário da tarde.';
+                frases = [
+                    "A tarde é o momento perfeito para recarregar as energias.",
+                    "Continue firme, o melhor ainda está por vir!",
+                    "Aproveite a tarde para fazer algo que você ama."
+                ];
+            } else {
+                cor = 'blue';
+                mensagem = '🌙 Boa noite!';
+                descricao = 'Você está no horário da noite.';
+                frases = [
+                    "A noite é para sonhar e planejar o amanhã.",
+                    "Descanse, pois um novo dia está por vir.",
+                    "A noite traz paz e reflexão, aproveite esse momento."
+                ];
+            }
+
+            document.body.style.backgroundColor = cor;
+            document.getElementById('titulo').innerText = mensagem;
+            document.getElementById('descricao').innerText = descricao;
+
+            if (diaSemana >= 1 && diaSemana <= 5) { // Verifica se é dia útil (segunda a sexta)
+                document.getElementById('dia-util').innerText = '📌 Hoje é dia útil.'; // Mostra na tela que hojé é um dia útil
+            }
+
+            trocarFrase(); // mostra a primeira frase
+            setInterval(trocarFrase, 10000); // troca a frase a cada 10 segundos
+
+            const hora = agora.getHours();
+            const minutos = agora.getMinutes().toString().padStart(2, '0');
+            const segundos = agora.getSeconds().toString().padStart(2, '0');
+            const horarioFormatado = `${hora}:${minutos}:${segundos}`;
+            document.getElementById('hora').innerText = `⏰ Horário: ${horarioFormatado}`;
+
+            let dataFormatada = agora.toLocaleDateString('pt-BR', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+            dataFormatada = dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1);
+            document.getElementById('data').innerText = `📅 ${dataFormatada}`;
+        }
+
+        function trocarFrase() {
+            if (frases.length > 0) {
+                const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+                document.getElementById('frase').innerText = `💡 ${fraseAleatoria}`;
+            }
+        }
+
+        window.onload = mostrarSaudacao;
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log('Service Worker registrado com sucesso!'))
+            .catch(err => console.log('Falha ao registrar o Service Worker:', err));
+        }
+    </script>
 </body>
 </html>
-
